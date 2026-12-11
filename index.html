@@ -42,6 +42,10 @@ if(!window.PointerEvent&&('ontouchstart' in window)){
  document.addEventListener('touchend',h('pointerup'),{passive:true,capture:true});
  document.addEventListener('touchcancel',h('pointercancel'),{passive:true,capture:true});
 }
+/* Doppeltipp-/Pinch-Zoom der Seite verhindern (Spiel-Zoom bleibt) */
+var lastEnd=0;document.addEventListener('touchend',function(e){var t=e.target,n=Date.now();if(n-lastEnd<350&&!(t&&t.closest&&t.closest('input,textarea,select'))){e.preventDefault();if(t&&t.click&&t.closest&&t.closest('button,.btn,.opt,.hb,[data-i],[data-l],[data-r]'))t.click();}lastEnd=n;},{passive:false});
+document.addEventListener('dblclick',function(e){e.preventDefault();},{passive:false});
+['gesturestart','gesturechange','gestureend'].forEach(function(g){document.addEventListener(g,function(e){e.preventDefault();},{passive:false});});
 var shown=0;window.addEventListener('error',function(e){if(shown++)return;try{var d=document.createElement('div');d.style.cssText='position:fixed;left:8px;right:8px;bottom:8px;z-index:9999;background:#fff3cd;color:#5a3a00;border:2px solid #d9a400;border-radius:10px;padding:8px 12px;font:600 13px sans-serif';d.textContent='⚠️ Technischer Hinweis für die Lehrkraft: '+(e.message||'Fehler')+' (Zeile '+(e.lineno||'?')+')';d.onclick=function(){d.remove?d.remove():d.parentNode.removeChild(d);};document.body.appendChild(d);}catch(_){}});
 })();
 </script>
@@ -53,6 +57,7 @@ document.addEventListener("DOMContentLoaded",function(){var n=document.getElemen
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]){--parch:#12303f;--parch2:#1b4152;--ink:#eaf7fb;--soft:#a9d3e2;--line:#2f6378}}
 :root[data-theme=dark]{--parch:#12303f;--parch2:#1b4152;--ink:#eaf7fb;--soft:#a9d3e2;--line:#2f6378}
 </style>
+<style id="tapfix">html,body,#cv,#joy,canvas{touch-action:manipulation}</style>
 </head>
 <body>
 <style>
