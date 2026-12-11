@@ -14,7 +14,7 @@
    PICTURE: die gezeichnete Insel von schräg oben mit Strand, Meer, Palmen und Figuren mit großen Anime-Augen füllt den Bildschirm.
    COLOUR/TYPE: Meer-Türkis #1fa2c4, Koralle #e4572e, Sonnengelb #ffb703, Tiefblau #10324a; Lilita One für Titel, Nunito für Text.
    LAYOUT: Vollbild-Spielfläche, HUD oben, Reiseplan links, Joystick unten links, Dialoge mit großem Porträt als Overlay. */
-:root{color-scheme:light dark;--parch:light-dark(#fffdf6,#12303f);--parch2:light-dark(#e3f6f7,#1b4152);--ink:light-dark(#10324a,#eaf7fb);--soft:light-dark(#3d6e85,#a9d3e2);--green:#2a9d8f;--red:#e4572e;--gold:#ffb703;--line:light-dark(#9fd8df,#2f6378)}
+:root{color-scheme:light dark;--parch:#fffdf6;--parch2:#e3f6f7;--ink:#10324a;--soft:#3d6e85;--green:#2a9d8f;--red:#e4572e;--gold:#ffb703;--line:#9fd8df}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;overflow:hidden;background:linear-gradient(#8fd3f0,#fff1c9);color:var(--ink);font:17px/1.5 Nunito,system-ui,sans-serif;touch-action:none;user-select:none;-webkit-user-select:none}
@@ -49,6 +49,10 @@ var shown=0;window.addEventListener('error',function(e){if(shown++)return;try{va
 (function(){var P=window.CanvasRenderingContext2D&&CanvasRenderingContext2D.prototype;if(P&&!P.roundRect){P.roundRect=function(x,y,w,h,r){var a=Array.isArray(r)?r:[r||0];var tl=a[0]||0,tr=a.length>1?a[1]:tl,br=a.length>2?a[2]:tl,bl=a.length>3?a[3]:(a.length>1?a[1]:tl);if(a.length===2){br=tl;}this.moveTo(x+tl,y);this.lineTo(x+w-tr,y);this.quadraticCurveTo(x+w,y,x+w,y+tr);this.lineTo(x+w,y+h-br);this.quadraticCurveTo(x+w,y+h,x+w-br,y+h);this.lineTo(x+bl,y+h);this.quadraticCurveTo(x,y+h,x,y+h-bl);this.lineTo(x,y+tl);this.quadraticCurveTo(x,y,x+tl,y);return this;};}
 document.addEventListener("DOMContentLoaded",function(){var n=document.getElementById("nm"),g=document.getElementById("bGo");if(n&&g)n.addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();n.blur();g.click();}});});})();
 </script>
+<style id="ldfix">/* light-dark() gibt es auf älteren iPads nicht */
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--parch:#12303f;--parch2:#1b4152;--ink:#eaf7fb;--soft:#a9d3e2;--line:#2f6378}}
+:root[data-theme=dark]{--parch:#12303f;--parch2:#1b4152;--ink:#eaf7fb;--soft:#a9d3e2;--line:#2f6378}
+</style>
 </head>
 <body>
 <style>
