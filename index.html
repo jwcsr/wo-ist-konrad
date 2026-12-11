@@ -340,7 +340,7 @@ table.r td.n{text-align:right;white-space:nowrap}
 </style>
 <div class="ov" id="end"><div class="card"><div class="pad" id="endBody"></div></div></div>
 <script>
-{
+(function(){
 /* ================= DATEN ================= */
 /* Rote Wörter: englisch → deutsch (Red Line 5, Unit 2) */
 
@@ -1273,7 +1273,7 @@ $('bGo').onclick=()=>{if(SV&&$('contBox').style.display!=='none'){clearSave();}S
  try{if(!WORLD){buildWorld();STATIONS.forEach(st=>SHEETS[st.id]=makeSheet(st.look));}SHEETS.player=makeSheet(AVATARS[S.av]);}catch(e){$('loadMsg').textContent='Die Grafik startet auf diesem Gerät nicht. Bitte einen aktuellen Browser nehmen.';console.error(e);return;}
  TS=defZoom();$('start').classList.remove('on');$('hud').classList.add('on');$('joy').classList.add('on');$('zoom').classList.add('on');$('howto').classList.add('on');if(innerWidth<700){$('planBtn').style.display='block';}else $('plan').classList.add('on');renderBonus();renderBag();dashInit();dashHud();S.t0=performance.now();updateHud();resize();};
 requestAnimationFrame(loop);
-}
+})();
 </script>
 </body>
 </html>
